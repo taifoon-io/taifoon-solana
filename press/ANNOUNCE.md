@@ -118,13 +118,13 @@ print that day. Taifoon's mark comes from [`../assets/banner.svg`](../assets/ban
 
 | File | Size | Use | Alt text |
 |---|---|---|---|
-| [`card-x-1600x900.png`](card-x-1600x900.png) | 1600 × 900 | X lead post | Taifoon and Solana logos. Your AI agent pays in USDC on Solana, from one npx line. A dial: one price in USDC, your key signing one transaction on one half, the facilitator settling it on the other. Below, a terminal running npx -y @taifoon/solana and its three answer lines. |
+| [`card-x-1600x900.png`](card-x-1600x900.png) | 1600 × 900 | X lead post | Taifoon and Solana logos. Your AI agent pays in USDC on Solana, from one npx line. A dial: one price in USDC, your key signing one transaction on one half, the facilitator settling it on the other. Below, a terminal running npx -y @taifoon/solana and its two answer lines. |
 | [`card-linkedin-1200x627.png`](card-linkedin-1200x627.png) | 1200 × 627 | LinkedIn post | The same card for LinkedIn. |
 | [`card-square-1080x1080.png`](card-square-1080x1080.png) | 1080 × 1080 | square feeds, quote posts | The same card, square, the dial below the headline. |
 | [`card-token-x-1600x900.png`](card-token-x-1600x900.png), [`-linkedin-1200x627`](card-token-linkedin-1200x627.png), [`-square-1080x1080`](card-token-square-1080x1080.png) | as named | a follow-up post | Your agent checks a token and sees the price first: the terms command for data.onchain_query and its answer line. |
 | [`card-partner-x-1600x900.png`](card-partner-x-1600x900.png), [`-linkedin-1200x627`](card-partner-linkedin-1200x627.png), [`-square-1080x1080`](card-partner-square-1080x1080.png) | as named | the partnership post, no code | Taifoon on Solana: payments for AI agents. The dial, and three boxes: find, pay, prove. |
 | [`terminal-grade.png`](terminal-grade.png) | 1600 wide | X post 3 | Terminal: npx -y @taifoon/solana grade prints the five newest graded jobs, each with its verdict, code checks and digest. |
-| [`terminal-prove.png`](terminal-prove.png) | 1600 wide | X post 4 | Terminal: npx -y @taifoon/solana prove prints a Solana slot proven under the Taifoon root, with its proof link. |
+| `terminal-prove.png` (rendered on the next run) | 1600 wide | X post 4 | Terminal: npx -y @taifoon/solana prove prints a Solana slot proven under the Taifoon root, with its proof link. |
 
 ## 5. Try it in seconds
 
@@ -145,4 +145,27 @@ Node 18 or newer. Each command is public, signs nothing and ends with one line t
 Saved by the last `node press/render.mjs`, in [`output/`](output/) with each exit code. The render runs this checkout's own CLI where
 a command names the package, so run it again once the version is on npm; the output has the same form.
 
-@@SECTION6@@
+```text
+$ for v in discover terms; do npx -y @taifoon/solana $v | tail -1; done
+→ 137 Taifoon services take USDC on Solana: https://coord.taifoon.dev/.well-known/x402
+→ 0.001452 USDC on Solana, one signature from your key: https://coord.taifoon.dev/v1/x402/class/inference.metered
+
+$ npx -y @taifoon/solana terms | grep -E '"scheme"|"amount"|^→'
+      "scheme": "exact",
+      "amount": "1452",
+→ 0.001452 USDC on Solana, one signature from your key: https://coord.taifoon.dev/v1/x402/class/inference.metered
+
+$ npx -y @taifoon/solana terms https://coord.taifoon.dev/v1/x402/class/data.onchain_query | tail -1
+→ 0.016 USDC on Solana, one signature from your key: https://coord.taifoon.dev/v1/x402/class/data.onchain_query
+
+$ npx -y @taifoon/solana grade
+→ the 5 newest graded jobs; one in full: npx -y @taifoon/solana grade decision-1797018241481-4a6502eeb0
+
+$ npx -y @taifoon/solana discover | tail -1
+→ 137 Taifoon services take USDC on Solana: https://coord.taifoon.dev/.well-known/x402
+
+$ npx -y @taifoon/solana plan 2ihXQtFYY7FMt3HVchSwcuWp2cficgcoegzi78gD8nzz | tail -1
+→ simulated on Solana mainnet: the payer holds no USDC token account, the chain answers {"InstructionError":[2,"InvalidAccountData"]}; nothing was signed or sent
+```
+
+The full output of `grade` is in [`output/grade.txt`](output/grade.txt). The `prove` command (`npx -y @taifoon/solana prove`) is kept in `words.json` under `next_run` and is rendered on the next run, once the free proof read answers: `terminal-prove.png` and `output/prove.txt` appear then.

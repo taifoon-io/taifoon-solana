@@ -1,5 +1,4 @@
-$ npx -y @taifoon/avalanche | grep '→'
-→ 128 Taifoon services take USDC on Avalanche: https://coord.taifoon.dev/.well-known/x402
-→ 0.0008 USDC on Avalanche, one signature from your account: https://coord.taifoon.dev/v1/x402/class/inference.metered
-→ Avalanche block 102867873 proven under the Taifoon root: https://coord.taifoon.dev/v1/root/proof/43114/102867873
+$ for v in discover terms; do npx -y @taifoon/solana $v | tail -1; done
+→ 137 Taifoon services take USDC on Solana: https://coord.taifoon.dev/.well-known/x402
+→ 0.001452 USDC on Solana, one signature from your key: https://coord.taifoon.dev/v1/x402/class/inference.metered
 EXIT 0

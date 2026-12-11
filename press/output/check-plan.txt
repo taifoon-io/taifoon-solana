@@ -1,0 +1,3 @@
+$ npx -y @taifoon/solana plan 2ihXQtFYY7FMt3HVchSwcuWp2cficgcoegzi78gD8nzz | tail -1
+→ simulated on Solana mainnet: the payer holds no USDC token account, the chain answers {"InstructionError":[2,"InvalidAccountData"]}; nothing was signed or sent
+EXIT 0
