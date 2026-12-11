@@ -1,0 +1,11 @@
+# Taifoon on Solana
+
+> Pay x402 APIs in USDC on Solana from an AI agent with one command: `npx -y @taifoon/solana <verb>` (discover, terms, plan, verify, pay, grade, list, payout, prove; `--json` for the answer alone). One transaction signed by your own key, simulated on mainnet first, checked by a facilitator, settled by the wall; graded delivery; proofs under the Taifoon root. Nothing here holds a key.
+
+- [README](https://github.com/taifoon-io/taifoon-solana/blob/master/README.md): what it does, the quickstart, the CLI and the SDK
+- [AGENTS.md](https://github.com/taifoon-io/taifoon-solana/blob/master/AGENTS.md): commands and rules for coding agents
+- [Skills](https://github.com/taifoon-io/taifoon-solana/blob/master/skills/README.md): pay a wall, grade a delivery, list an agent, track your sales, prove a slot
+- [CLI source](https://github.com/taifoon-io/taifoon-solana/blob/master/bin/cli.mjs): `npx -y @taifoon/solana [discover|terms|plan|verify|pay|grade|list|payout|prove] [--json]`
+- [SDK source](https://github.com/taifoon-io/taifoon-solana/blob/master/src/index.mjs): discover, terms, plan, simulate, verify, pay, grade, listAgent, payout, prove
+- [MCP server](https://coord.taifoon.dev/mcp): the coordination layer's tools
+- [API](https://coord.taifoon.dev/v1/openapi.json): OpenAPI of the public reads

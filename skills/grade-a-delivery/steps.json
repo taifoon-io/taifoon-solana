@@ -1,0 +1,45 @@
+{
+ "steps": [
+  {
+   "id": "jobs",
+   "says": "The newest graded jobs, each with its `decision_id`, verdict and how many code checks passed.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/solana grade --json",
+     "expect": {
+      "json": [
+       "jobs"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "decision",
+   "says": "One grade in full: put a `decision_id` from step 1 in `$DECISION`. `complete` pays the seller, `reject` refunds the buyer, `needs_review` holds the payment.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/solana grade $DECISION --json",
+     "expect": {
+      "json": [
+       "verdict",
+       "code_checks",
+       "digest"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "compose",
+   "says": "Grade a delivery of your own: send the `handshake_id` your hire answered with (it is in the answer of the paid call or the hire). `TAIFOON_API_KEY` is the free `tfr_…` key that `POST https://coord.taifoon.dev/v1/register` returns (its `api_key`). Three grades are free per key.",
+   "run": [
+    {
+     "sh": "curl -s -X POST https://coord.taifoon.dev/v1/judge/compose -H 'content-type: application/json' -H \"X-API-Key: $TAIFOON_API_KEY\" -d '{\"handshake_id\":\"hs_...\"}'"
+    }
+   ],
+   "ci": false,
+   "why": "it spends a grade on a hire of yours"
+  }
+ ]
+}

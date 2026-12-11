@@ -1,0 +1,48 @@
+{
+  "generated_from": "coord lang/gen/pay-in.json (doors, facilitators), lang/gen/settle-rule.json (pay_tokens) and lang/gen/chain-kinds.json (the rotation id), by scripts/vendor.mjs; never edit by hand",
+  "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+  "chain_id": 200,
+  "token": {
+    "symbol": "USDC",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "decimals": 6
+  },
+  "programs": {
+    "token": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "associated_token": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+    "compute_budget": "ComputeBudget111111111111111111111111111111"
+  },
+  "compute": {
+    "unit_limit": 30000,
+    "unit_price_micro_lamports": 1
+  },
+  "x402_version": 2,
+  "scheme": "exact",
+  "facilitators": [
+    {
+      "id": "payai",
+      "url": "https://facilitator.payai.network",
+      "docs": "https://facilitator.payai.network/pricing",
+      "fee_payer": "CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww",
+      "body": "standard",
+      "default": true
+    },
+    {
+      "id": "dexter",
+      "url": "https://x402.dexter.cash",
+      "docs": "https://dexter.cash/facilitator",
+      "fee_payer": "DeXterR2kQm8AvRHnNPatWkE46TfAcMeBDjb6FySoAb8",
+      "body": "standard",
+      "default": false
+    },
+    {
+      "id": "ultravioleta",
+      "url": "https://facilitator.ultravioletadao.xyz",
+      "docs": "https://facilitator.ultravioletadao.xyz/",
+      "fee_payer": "F742C4VfFLQ9zRQyithoj5229ZgtX2WqKCSFKgH2EThq",
+      "body": "top-level",
+      "default": false
+    }
+  ],
+  "gas": "the facilitator pays the gas: the buyer holds the dollar token only"
+}

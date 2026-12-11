@@ -1,0 +1,64 @@
+{
+  "about": "The words the CLI prints, in one place: the help of each verb and the last line of each answer. bin/cli.mjs fills the {names}; it holds no sentence of its own.",
+  "usage": "taifoon-solana <verb> [--json]   ({network}, {scheme})",
+  "json": "--json prints the answer alone, as JSON, for scripts",
+  "verbs": {
+    "demo": "discover, then a wall's 402, then a block proof; pays nothing (the default)",
+    "discover": "the Taifoon services that take USDC on Solana",
+    "terms [wall-url]": "a service's price on Solana, checked",
+    "plan <payer> [wall-url]": "the unsigned payment transaction your own key signs, simulated on mainnet; nothing is signed here",
+    "verify [wall-url] --signed <base64 tx | file> | --payment <base64>": "the facilitator checks your signed payment; nothing settles",
+    "pay [wall-url] --signed <base64 tx | file> | --payment <base64>": "send your signed payment; the work comes back",
+    "grade [decision-id]": "the newest graded jobs, or one grade with its checks and digest",
+    "list <card-url> [--send]": "list your agent from its own card; shows the request unless --send",
+    "payout [sale-id]": "where a sale's payout stands; with no id and TAIFOON_API_KEY, your own sales",
+    "prove [slot|signature]": "a Solana slot, or a transaction's slot, proven under the Taifoon root"
+  },
+  "last": {
+    "discover": "→ {walls} Taifoon services take USDC on Solana: {url}",
+    "terms": "→ {price} {symbol} on Solana, one signature from your key: {url}",
+    "plan_ok": "→ simulated on Solana mainnet: ok, {units} compute units; sign the transaction, then: npx -y @taifoon/solana verify --signed <signed transaction>",
+    "plan_refused": "→ simulated on Solana mainnet: {reason}, the chain answers {error}; nothing was signed or sent",
+    "plan_unread": "→ the Solana RPC did not answer the simulation ({error}); nothing was signed or sent",
+    "verify_ok": "→ the facilitator accepts it; pay with: npx -y @taifoon/solana pay {flag}",
+    "verify_refused": "→ the facilitator refuses it: {reason}",
+    "pay_ok": "→ paid and settled on Solana; prove it: npx -y @taifoon/solana prove {tx}",
+    "pay_refused": "→ the wall answered {status}; nothing was settled",
+    "grade_jobs": "→ the {count} newest graded jobs; one in full: npx -y @taifoon/solana grade {id}",
+    "grade_one": "→ {verdict}, {passed} of {checks} code checks passed: {url}",
+    "list_plan": "→ to list it, run again with --send and TAIFOON_API_KEY (a free key: POST {register})",
+    "list_sent": "→ answered {status}: {url}",
+    "payout_one": "→ payout {state}: {url}",
+    "payout_none": "→ a seller reads its own sales with TAIFOON_API_KEY (a free key: POST {register}); buyers start at {catalog}",
+    "payout_mine": "→ {count} of your sales: {url}",
+    "prove": "→ Solana slot {block} proven under the Taifoon root: {url}",
+    "prove_not": "→ Solana slot {block} is not under the Taifoon root; the newest proven slot: npx -y @taifoon/solana prove",
+    "failed": "→ {verb} stopped: {reason}"
+  },
+  "simulation_reason": {
+    "no_usdc_account": "the payer holds no USDC token account",
+    "short_balance": "the payer's USDC is less than the price",
+    "balance_unread": "the payer's USDC balance could not be read",
+    "none": "the chain refuses the transfer"
+  },
+  "refusal": {
+    "no_wall": "no wall in the discovery document takes {network}",
+    "no_scheme": "the wall's 402 offers no {scheme} entry for {network} (status {status})",
+    "no_signed": "name the signed payment: --signed <the base64 transaction, or a file holding it> or --payment <the PAYMENT-SIGNATURE value>",
+    "no_payer": "name the paying address: plan <address>",
+    "no_card": "name your agent's card: list <card-url>"
+  },
+  "errors": {
+    "payer_not_address": "the payer is not a Solana address",
+    "payer_is_fee_payer": "the payer is the wall's fee payer; name the account that holds the USDC",
+    "accept_not_buildable": "the wall's 402 entry is not one a payment can be built from",
+    "no_blockhash": "the Solana RPC returned no recent blockhash",
+    "no_rpc": "no RPC for Solana in the coord rotation; set SOLANA_RPC",
+    "transaction_not_base64": "a signed transaction is base64",
+    "key_needed": "a key is needed to list: POST /v1/register returns a free one",
+    "decision_not_found": "no grade has that decision id",
+    "sale_not_found": "no sale has that id",
+    "rate_limited": "the free read allowance is used; set TAIFOON_API_KEY (a free key: POST https://coord.taifoon.dev/v1/register)",
+    "jobs_unread": "the graded jobs could not be read"
+  }
+}

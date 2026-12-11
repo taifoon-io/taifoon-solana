@@ -1,0 +1,23 @@
+{
+ "PAYER": {
+  "says": "your paying address on Solana (the account that holds the USDC and signs)",
+  "ci": {
+   "from": "node --input-type=module -e \"import { randomBytes } from 'node:crypto'; import { b58encode } from './src/index.mjs'; console.log(JSON.stringify({ a: b58encode(randomBytes(32)) }))\"",
+   "path": "a"
+  }
+ },
+ "BLOCK": {
+  "says": "a Solana slot number",
+  "ci": {
+   "from": "node bin/cli.mjs prove --json",
+   "path": "block.number"
+  }
+ },
+ "DECISION": {
+  "says": "a `decision_id` from step 1 (`grade --json`)",
+  "ci": {
+   "from": "node bin/cli.mjs grade --json",
+   "path": "jobs[].decision_id"
+  }
+ }
+}

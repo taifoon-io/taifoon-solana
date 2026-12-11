@@ -1,0 +1,95 @@
+{
+ "pre": "Node 18 or newer. Every command runs with npx; nothing to install. Nothing here holds a key or signs.",
+ "steps": [
+  {
+   "id": "discover",
+   "says": "Find the services that take a payment on Solana. Each `resource` is a service URL you can pass to the next steps.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/solana discover --json",
+     "expect": {
+      "json": [
+       "network",
+       "walls",
+       "first"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "terms",
+   "says": "Read a service's price without paying. With no URL it reads the first service of step 1; to read another, add a `resource` from step 1 after the verb: `npx -y @taifoon/solana terms https://coord.taifoon.dev/v1/x402/class/<class>`. The entry is checked: the network, the USDC mint, the payee and the fee payer.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/solana terms --json",
+     "expect": {
+      "json": [
+       "status",
+       "accepts",
+       "refused"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "says": "Plan the payment for the same service (`plan $PAYER <url>`; no URL is the service of step 2): the unsigned transaction the wall verifies (a compute-unit limit and price, then one USDC transfer from your token account to the payee's, the service's fee payer first), your USDC balance read from the chain, and the chain's own answer to the transaction: a mainnet simulation with signatures unchecked. Your own key signs the transaction in slot `signer_slot`; nothing is signed here.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/solana plan $PAYER --json",
+     "expect": {
+      "json": [
+       "accept",
+       "plan.transaction",
+       "plan.signer_slot",
+       "plan.balance",
+       "plan.simulation"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sign",
+   "says": "Sign it with the paying account's own key. The example reads the keypair file named by `AGENT_KEYPAIR`, writes `signed-transaction.txt` (the signed transaction) and prints the `PAYMENT-SIGNATURE` value; it sends nothing.",
+   "run": [
+    {
+     "sh": "AGENT_KEYPAIR=path/to/keypair.json node examples/sign-and-retry.mjs"
+    }
+   ],
+   "ci": false,
+   "why": "it signs with your key: CI holds none"
+  },
+  {
+   "id": "verify",
+   "says": "Have the facilitator check your signed payment. It changes nothing and settles nothing. It answers `isValid`: when true, the last line names the `pay` command to run next; when false, it names the refusal reason and exits 2. Here a payload that is no transaction shows the refusal.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/solana verify --signed AAAA --json",
+     "expect": {
+      "exit": [
+       2
+      ],
+      "json": [
+       "isValid",
+       "reason"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "says": "Send the signed payment with the request body the service expects. The service settles it and answers with the work; the last line names the command that proves the payment.",
+   "run": [
+    {
+     "sh": "npx -y @taifoon/solana pay --signed signed-transaction.txt --body '{\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}'"
+    }
+   ],
+   "ci": false,
+   "why": "it spends your USDC"
+  }
+ ]
+}

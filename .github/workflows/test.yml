@@ -1,0 +1,27 @@
+name: test
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci
+      - name: offline tests (the transaction held to the Solana library's own encoding)
+        run: npm test
+      - name: live reads (the chain, the walls' 402s, a plan simulated on mainnet, the facilitator's refusal, a slot proof); nothing is signed with a key of ours or sent
+        run: npm run test:live
+      - name: the demo stops at the 402
+        run: |
+          node bin/cli.mjs demo > demo.out && grep -q '"status": 402' demo.out
+      - name: the vendored rail has its shape
+        run: |
+          curl -fsSL https://github.com/cue-lang/cue/releases/download/v0.11.0/cue_v0.11.0_linux_amd64.tar.gz | tar xz -C "$RUNNER_TEMP" cue
+          "$RUNNER_TEMP/cue" vet -c cue/solana.cue coord-lang/solana.json
+      - run: npm pack --dry-run

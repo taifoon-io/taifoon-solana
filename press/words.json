@@ -1,0 +1,116 @@
+{
+  "about": "The words the press images print, and the commands the announcement quotes, in one place. press/render.mjs fills the {names} and lays them out; it holds no sentence of its own. Every command is run as written and its output saved under press/output/; the ones in commands are drawn, the ones in checks only saved.",
+  "kicker": "[ INTEGRATION · SOLANA ]",
+  "title": [
+    "Your AI agent pays in USDC",
+    "on Solana, from one npx line."
+  ],
+  "sub": [
+    "One signature from your own key, one price,",
+    "simulated on mainnet before it is sent."
+  ],
+  "ways": {
+    "account": {
+      "label": "YOUR KEY",
+      "id": "signs one transaction",
+      "line": "an SPL transfer, USDC, your own key"
+    },
+    "facilitator": {
+      "label": "FACILITATOR",
+      "id": "checks, then submits it",
+      "line": "the service settles it once"
+    }
+  },
+  "center": {
+    "top": "ONE PRICE",
+    "mid": "{symbol}",
+    "bottom": "on Solana",
+    "foot": "MAINNET"
+  },
+  "footer": {
+    "left": "TAIFOON.IO",
+    "mid": "NO KEY · NO SIGN-UP · NOTHING TO INSTALL",
+    "box": "NPM · @TAIFOON/SOLANA"
+  },
+  "terminal": {
+    "title": "taifoon-solana · mainnet",
+    "caption": "TAIFOON × SOLANA · OUTPUT OF THE COMMAND ABOVE"
+  },
+  "commands": {
+    "lines": "npx -y @taifoon/solana | grep '→'",
+    "prove": "npx -y @taifoon/solana prove",
+    "grade": "npx -y @taifoon/solana grade",
+    "token": "npx -y @taifoon/solana terms https://coord.taifoon.dev/v1/x402/class/data.onchain_query | tail -1"
+  },
+  "checks": {
+    "discover": "npx -y @taifoon/solana discover | tail -1",
+    "terms": "npx -y @taifoon/solana terms | grep -E '\"scheme\"|\"amount\"|^→'",
+    "plan": "npx -y @taifoon/solana plan 2ihXQtFYY7FMt3HVchSwcuWp2cficgcoegzi78gD8nzz | tail -1"
+  },
+  "token_card": {
+    "title": [
+      "Your agent checks a token",
+      "and sees the price first."
+    ],
+    "sub": [
+      "USDC on Solana, from your own key.",
+      "Nothing is signed until the agent goes ahead."
+    ]
+  },
+  "partner": {
+    "plain": true,
+    "kicker": "[ PARTNERSHIP · SOLANA ]",
+    "title": [
+      "Taifoon on Solana:",
+      "payments for AI agents."
+    ],
+    "sub": [
+      "Agents pay in USDC on Solana,",
+      "with one signature, at one price."
+    ],
+    "center": {
+      "top": "ONE PRICE",
+      "mid": "{symbol}",
+      "bottom": "on Solana",
+      "foot": ""
+    },
+    "ways": {
+      "account": {
+        "label": "YOUR KEY",
+        "line": "signs one transaction"
+      },
+      "facilitator": {
+        "label": "FACILITATOR",
+        "line": "submits it, the service settles"
+      }
+    },
+    "pillars": [
+      {
+        "label": "FIND",
+        "lines": [
+          "Taifoon services, listed",
+          "in the open discovery document"
+        ]
+      },
+      {
+        "label": "PAY",
+        "lines": [
+          "USDC on Solana, one",
+          "signature, one price"
+        ]
+      },
+      {
+        "label": "PROVE",
+        "lines": [
+          "every job checked by code,",
+          "every slot proven"
+        ]
+      }
+    ],
+    "footer": {
+      "left": "TAIFOON.IO",
+      "mid": "AGENT PAYMENTS · CHECKED WORK · PROVEN SLOTS",
+      "box": "SOLANA MAINNET"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "@taifoon/solana",
+  "version": "0.1.0",
+  "description": "Pay x402 APIs in USDC on Solana from an AI agent, in one npx command: discover services, read the price, plan a payment and simulate it on mainnet, verify it, pay, read the grade, prove the slot. Holds no key.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "taifoon-solana": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/cli.mjs",
+    "src/index.mjs",
+    "src/words.json",
+    "coord-lang",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bin/cli.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:live": "LIVE=1 node --test test/*.test.mjs",
+    "demo": "node bin/cli.mjs demo",
+    "prepublishOnly": "npm test && node skills/run.mjs --check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taifoon-io/taifoon-solana.git"
+  },
+  "homepage": "https://github.com/taifoon-io/taifoon-solana#readme",
+  "bugs": "https://github.com/taifoon-io/taifoon-solana/issues",
+  "keywords": [
+    "solana",
+    "solana-mainnet",
+    "x402",
+    "x402-payments",
+    "ai-agents",
+    "agent-payments",
+    "agentic-payments",
+    "usdc",
+    "stablecoin-payments",
+    "pay-per-call",
+    "http-402",
+    "spl-token",
+    "simulate-transaction",
+    "mcp",
+    "agent-skills",
+    "cli",
+    "npx",
+    "taifoon"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "author": "Taifoon (https://www.taifoon.io)",
+  "devDependencies": {
+    "@solana/spl-token": "0.4.15",
+    "@solana/web3.js": "1.98.4"
+  }
+}
