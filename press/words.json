@@ -1,5 +1,5 @@
 {
-  "about": "The words the press images print, and the commands the announcement quotes, in one place. press/render.mjs fills the {names} and lays them out; it holds no sentence of its own. Every command is run as written and its output saved under press/output/; the ones in commands are drawn, the ones in checks only saved.",
+  "about": "The words the press images print, and the commands the announcement quotes, in one place. press/render.mjs fills the {names} and lays them out; it holds no sentence of its own. Every command is run as written and its output saved under press/output/; the ones in commands are drawn, the ones in checks only saved. The commands under next_run are drawn on the next render once the free proof read answers; until then they are not run.",
   "kicker": "[ INTEGRATION · SOLANA ]",
   "title": [
     "Your AI agent pays in USDC",
@@ -37,8 +37,7 @@
     "caption": "TAIFOON × SOLANA · OUTPUT OF THE COMMAND ABOVE"
   },
   "commands": {
-    "lines": "npx -y @taifoon/solana | grep '→'",
-    "prove": "npx -y @taifoon/solana prove",
+    "lines": "for v in discover terms; do npx -y @taifoon/solana $v | tail -1; done",
     "grade": "npx -y @taifoon/solana grade",
     "token": "npx -y @taifoon/solana terms https://coord.taifoon.dev/v1/x402/class/data.onchain_query | tail -1"
   },
@@ -112,5 +111,8 @@
       "mid": "AGENT PAYMENTS · CHECKED WORK · PROVEN SLOTS",
       "box": "SOLANA MAINNET"
     }
+  },
+  "next_run": {
+    "prove": "npx -y @taifoon/solana prove"
   }
 }
